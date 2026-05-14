@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waqaya وقاية</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g0:#08201a;--g1:#0f2d22;--g2:#1a3d2e;--g3:#2a5c42;--g4:#3a7d58;--g5:#4cdf8a;
+  --g-pale:#c4e8d4;--g-faint:#e8f5ee;
+  --amber:#e8a020;--amber-lt:#fef3dc;
+  --cream:#f6f2eb;--cream2:#ede8df;--cream3:#e0d9ce;
+  --red:#e85c4a;--red-lt:#fdecea;
+  --txt:#0f2d22;--txt2:#4a6b57;--txt3:#8aad99;
+  --white:#ffffff;
+  --sh:0 4px 24px rgba(10,35,20,.13);--sh-sm:0 2px 10px rgba(10,35,20,.08);
+  --r:18px;
+}
+body{background:radial-gradient(ellipse at 30% 20%,#1a4a30 0%,var(--g0) 65%);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;padding:20px}
+.phone{width:375px;height:790px;background:var(--cream);border-radius:50px;overflow:hidden;position:relative;flex-shrink:0;box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:32px;background:var(--g0);border-radius:0 0 18px 18px;z-index:200}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(22px);transition:opacity .28s ease,transform .28s ease}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.screen.out{opacity:0;transform:translateX(-22px)}
+.sbody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sbody::-webkit-scrollbar{display:none}
+.btn-p{background:var(--amber);color:var(--g0);border:none;border-radius:14px;padding:15px 36px;font:600 16px 'DM Sans',sans-serif;cursor:pointer;transition:transform .15s;box-shadow:0 4px 18px rgba(232,160,32,.35);width:100%}
+.btn-p:active{transform:scale(.97)}
+.btn-p:disabled{opacity:.36;cursor:default}
+.btn-g{background:rgba(255,255,255,.08);color:var(--g-pale);border:1px solid rgba(196,232,212,.18);border-radius:14px;padding:13px;font:500 15px 'DM Sans',sans-serif;cursor:pointer;width:100%}
+.sec-lbl{font-size:11px;font-weight:600;color:var(--txt3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:-4px}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh-sm);overflow:hidden}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--white);flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+
+/* ── SPLASH ── */
+#ob-splash{background:var(--g0);align-items:center;justify-content:center;text-align:center}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fu .4s ease both}.fi2{animation:fu .4s .1s ease both}.fi3{animation:fu .4s .2s ease both}.fi4{animation:fu .4s .3s ease both}
+
+/* ── ONBOARDING ── */
+.ob-wrap{flex:1;display:flex;flex-direction:column;padding:28px 26px 32px;background:var(--g0)}
+.step-dots{display:flex;gap:7px;justify-content:center;margin-bottom:28px;padding-top:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(196,232,212,.18);transition:all .3s}
+.dot.on{background:var(--amber);width:22px;border-radius:4px}
+.ob-ic{font-size:44px;margin-bottom:18px}
+.ob-q{font-family:'Fraunces',serif;font-size:27px;color:var(--white);font-weight:600;line-height:1.2;margin-bottom:8px}
+.ob-hint{font-size:14px;color:rgba(196,232,212,.5);margin-bottom:28px;line-height:1.65}
+.ob-inp{background:rgba(255,255,255,.07);border:1.5px solid rgba(196,232,212,.15);border-radius:14px;padding:15px 17px;font:500 17px 'DM Sans',sans-serif;color:var(--white);width:100%;outline:none;transition:border .2s;caret-color:var(--amber)}
+.ob-inp::placeholder{color:rgba(196,232,212,.28)}
+.ob-inp:focus{border-color:rgba(232,160,32,.55)}
+.pfx-wrap{position:relative}
+.pfx{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;color:rgba(196,232,212,.45);pointer-events:none}
+.ob-inp.pl{padding-left:54px}
+.ob-act{margin-top:auto;display:flex;flex-direction:column;gap:9px}
+.ob-priv{font-size:11px;color:rgba(196,232,212,.25);text-align:center;line-height:1.6;margin-top:4px}
+.sec-box{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;display:flex;align-items:flex-start;gap:9px;margin-top:10px}
+
+/* ── HOME ── */
+#screen-home{background:var(--cream)}
+.h-hdr{background:var(--g1);padding:44px 22px 18px;border-radius:0 0 26px 26px}
+.h-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.h-greet{color:rgba(196,232,212,.55);font-size:13px;font-weight:500}
+.h-name{font-family:'Fraunces',serif;font-size:22px;color:var(--white);font-weight:600}
+.spill{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:9px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--g5);box-shadow:0 0 0 3px rgba(76,223,138,.22);flex-shrink:0}
+.st-txt{font-size:13px;color:rgba(196,232,212,.85);font-weight:600}
+.st-tm{font-size:12px;color:rgba(196,232,212,.4);margin-left:auto}
+.alert-bar{background:var(--red);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.safe-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.safe-btn{width:130px;height:130px;border-radius:50%;background:var(--g3);border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 0 0 12px rgba(42,92,66,.13),0 0 0 24px rgba(42,92,66,.06);transition:transform .18s}
+.safe-btn:active{transform:scale(.93)}
+.safe-btn svg{width:34px;height:34px}
+.mini-row{display:flex;gap:9px}
+.mini-btn{flex:1;background:var(--white);border:none;border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .14s;font-family:'DM Sans',sans-serif}
+.mini-btn:active{transform:scale(.96)}
+.cp-row{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--cream2)}
+.cp-row:last-child{border:none}
+.badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.bs{background:#e0f7ea;color:#1a7a40}.ba{background:var(--amber-lt);color:#7a4e00}.bw{background:#f3f3f3;color:#888}
+
+/* ── BOTTOM NAV ── */
+.bnav{display:flex;background:var(--white);border-top:1px solid var(--cream2);padding:5px 0 14px;flex-shrink:0}
+.bnav-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:5px 0;font-family:'DM Sans',sans-serif}
+.bnav-i svg{width:21px;height:21px;stroke:#c0c0c0;transition:stroke .2s}
+.bnav-i span{font-size:10px;font-weight:500;color:#c0c0c0;transition:color .2s}
+.bnav-i.act svg{stroke:var(--g3)}.bnav-i.act span{color:var(--g3)}
+.bnav-dk{background:rgba(8,20,15,.94);border-top:1px solid rgba(255,255,255,.06)}
+.bnav-dk .bnav-i svg{stroke:rgba(196,232,212,.32)}.bnav-dk .bnav-i span{color:rgba(196,232,212,.32)}
+.bnav-dk .bnav-i.act svg{stroke:var(--g5)}.bnav-dk .bnav-i.act span{color:var(--g5)}
+
+/* ── CIRCLE SCREEN ── */
+#screen-circle{background:var(--g0)}
+.circ-hdr{background:rgba(8,20,15,.92);padding:44px 20px 13px;display:flex;align-items:center;justify-content:space-between}
+.add-fab{background:var(--amber);border:none;border-radius:12px;padding:9px 15px;font:600 13px 'DM Sans',sans-serif;color:var(--g0);cursor:pointer;display:flex;align-items:center;gap:5px}
+.canvas-wrap{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(196,232,212,.07);left:50%;top:50%;transform:translate(-50%,-50%)}
+.me-node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px}
+.me-av{width:66px;height:66px;border-radius:50%;background:var(--g3);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 9px rgba(42,92,66,.17),0 0 0 18px rgba(42,92,66,.07)}
+.me-av svg{width:27px;height:27px}
+.me-lbl{font-size:12px;font-weight:600;color:rgba(196,232,212,.6)}
+.m-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.m-av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;color:var(--white);box-shadow:0 4px 14px rgba(0,0,0,.28);border:2.5px solid rgba(255,255,255,.14);transition:transform .18s}
+.m-node:active .m-av{transform:scale(.9)}
+.m-nm{font-size:11px;font-weight:600;color:rgba(255,255,255,.8);max-width:60px;text-align:center;line-height:1.2}
+.m-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.add-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.add-av{width:44px;height:44px;border-radius:50%;border:2px dashed rgba(196,232,212,.22);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(196,232,212,.32);transition:all .2s}
+.add-node:hover .add-av{border-color:var(--amber);color:var(--amber)}
+
+/* ── SHEETS & BACKDROPS ── */
+.backdrop{position:absolute;inset:0;background:rgba(5,14,10,.55);z-index:490;opacity:0;pointer-events:none;transition:opacity .28s}
+.backdrop.on{opacity:1;pointer-events:all}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:var(--cream);border-radius:26px 26px 0 0;z-index:500;transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:0 -8px 40px rgba(0,0,0,.26)}
+.sheet.open{transform:translateY(0)}
+.sh-handle{width:36px;height:4px;border-radius:2px;background:var(--cream3);margin:11px auto 0;flex-shrink:0}
+.sh-inner{padding:14px 20px 28px;display:flex;flex-direction:column;gap:13px;overflow-y:auto;max-height:80vh}
+.sh-inner::-webkit-scrollbar{display:none}
+.sh-title{font-family:'Fraunces',serif;font-size:20px;color:var(--txt);font-weight:600}
+.f-lbl{font-size:12px;font-weight:600;color:var(--txt2);margin-bottom:5px;letter-spacing:.02em}
+.f-inp{width:100%;background:var(--cream);border:1.5px solid var(--cream3);border-radius:12px;padding:13px 14px;font:500 15px 'DM Sans',sans-serif;color:var(--txt);outline:none;transition:border .2s}
+.f-inp:focus{border-color:var(--g3)}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.rel-chip{background:var(--cream);border:1.5px solid var(--cream3);border-radius:12px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .14s;font-family:'DM Sans',sans-serif}
+.rel-chip:active{transform:scale(.95)}
+.rel-ic{font-size:20px}.rel-lbl{font-size:11px;font-weight:600;color:var(--txt2)}
+.rel-chip.sel{border-color:var(--g3);background:var(--g-faint)}.rel-chip.sel .rel-lbl{color:var(--g3)}
+.sh-btns{display:flex;gap:10px;flex-shrink:0}
+.sh-cancel{flex:1;background:var(--cream2);border:none;border-radius:13px;padding:14px;font:600 15px 'DM Sans',sans-serif;color:var(--txt2);cursor:pointer}
+.sh-save{flex:2;background:var(--g3);border:none;border-radius:13px;padding:14px;font:600 15px 'DM Sans',sans-serif;color:var(--white);cursor:pointer}
+.sh-save:active{background:var(--g2)}
+.sh-danger{background:var(--red-lt);border:none;border-radius:13px;padding:14px;font:600 15px 'DM Sans',sans-serif;color:var(--red);cursor:pointer;width:100%}
+
+/* member detail */
+.mem-top{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+.mem-big-av{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;color:var(--white)}
+.mem-nm{font-family:'Fraunces',serif;font-size:22px;color:var(--txt);font-weight:600}
+.mem-rel-tag{font-size:13px;font-weight:600;padding:4px 14px;border-radius:20px}
+.mem-acts{display:flex;gap:9px}
+.mem-act{flex:1;background:var(--cream2);border:none;border-radius:12px;padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .14s}
+.mem-act:active{background:var(--cream3)}
+
+/* ── ADD / EDIT PLACE SHEET ── */
+.place-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--cream);border-radius:26px 26px 0 0;z-index:600;transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:0 -8px 40px rgba(0,0,0,.28);max-height:94%;display:flex;flex-direction:column}
+.place-sheet.open{transform:translateY(0)}
+.ps-inner{flex:1;overflow-y:auto;padding:0 20px 28px;display:flex;flex-direction:column;gap:13px}
+.ps-inner::-webkit-scrollbar{display:none}
+.emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.emoji-btn{background:var(--cream2);border:1.5px solid transparent;border-radius:10px;padding:7px 3px;font-size:20px;cursor:pointer;text-align:center;transition:all .14s;line-height:1}
+.emoji-btn.sel{border-color:var(--g3);background:var(--g-faint)}
+.map-wrap{background:#cce8f5;border-radius:14px;overflow:hidden;position:relative;cursor:crosshair;user-select:none}
+.map-hint-lbl{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:rgba(10,40,25,.45);pointer-events:none}
+.map-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.notify-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nc{display:flex;align-items:center;gap:6px;background:var(--cream2);border:1.5px solid var(--cream3);border-radius:20px;padding:6px 11px;cursor:pointer;transition:all .14s;font-family:'DM Sans',sans-serif}
+.nc.sel{background:var(--g-faint);border-color:var(--g3)}
+.nc-av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--white)}
+.nc-nm{font-size:13px;font-weight:600;color:var(--txt2)}
+.nc.sel .nc-nm{color:var(--g3)}
+.nc-ck{font-size:11px;color:var(--g3);display:none}
+.nc.sel .nc-ck{display:inline}
+.sel-all-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.sel-all-btn{background:none;border:none;font:600 12px 'DM Sans',sans-serif;color:var(--g3);cursor:pointer;padding:0}
+
+/* place row */
+.place-row{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--cream2);cursor:pointer;transition:background .12s}
+.place-row:last-child{border-bottom:none}
+.place-row:active{background:var(--cream)}
+.pic-wrap{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+/* ── CONFIRM DIALOG ── */
+.confirm-overlay{position:absolute;inset:0;background:rgba(5,14,10,.62);z-index:700;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s}
+.confirm-overlay.on{opacity:1;pointer-events:all}
+.confirm-box{background:var(--cream);border-radius:22px;padding:24px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px;transform:scale(.92);transition:transform .22s}
+.confirm-overlay.on .confirm-box{transform:scale(1)}
+.confirm-icon{font-size:38px;text-align:center}
+.confirm-title{font-family:'Fraunces',serif;font-size:21px;color:var(--txt);font-weight:600;text-align:center}
+.confirm-sub{font-size:14px;color:var(--txt2);text-align:center;line-height:1.6}
+.confirm-who{background:var(--g-faint);border-radius:12px;padding:10px 13px;font-size:13px;color:var(--g3);font-weight:600;text-align:center}
+.confirm-btns{display:flex;gap:9px}
+.conf-no{flex:1;background:var(--cream2);border:none;border-radius:13px;padding:14px;font:600 15px 'DM Sans',sans-serif;color:var(--txt2);cursor:pointer}
+.conf-yes{flex:2;background:var(--g3);border:none;border-radius:13px;padding:14px;font:600 15px 'DM Sans',sans-serif;color:var(--white);cursor:pointer}
+
+/* ── SENT ── */
+#screen-sent{background:var(--g0);align-items:center;justify-content:center;text-align:center}
+.sent-ring{width:120px;height:120px;border-radius:50%;background:rgba(42,92,66,.2);display:flex;align-items:center;justify-content:center;margin-bottom:22px;position:relative}
+@keyframes pr{0%{transform:scale(.93);opacity:.8}100%{transform:scale(1.12);opacity:0}}
+.sent-ring::before{content:'';position:absolute;inset:-11px;border-radius:50%;border:2px solid rgba(76,223,138,.22);animation:pr 1.6s ease-out infinite}
+.sent-ring::after{content:'';position:absolute;inset:-22px;border-radius:50%;border:1.5px solid rgba(76,223,138,.1);animation:pr 1.6s ease-out infinite .3s}
+.sent-row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border-radius:11px;padding:10px 13px}
+
+/* ── PING SENT ── */
+.ping-overlay{position:absolute;inset:0;background:rgba(5,14,10,.65);z-index:700;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s}
+.ping-overlay.on{opacity:1;pointer-events:all}
+.ping-box{background:var(--g1);border-radius:22px;padding:24px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;transform:scale(.92);transition:transform .22s}
+.ping-overlay.on .ping-box{transform:scale(1)}
+
+/* ── SUBSCRIBE MODAL ── */
+.sub-overlay{position:absolute;inset:0;background:rgba(5,14,10,.68);z-index:800;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s}
+.sub-overlay.on{opacity:1;pointer-events:all}
+.sub-box{background:var(--g1);border-radius:22px;padding:24px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.4);transform:scale(.92);transition:transform .22s}
+.sub-overlay.on .sub-box{transform:scale(1)}
+.sub-crown{font-size:44px;text-align:center;margin-bottom:4px}
+.sub-title{font-family:'Fraunces',serif;font-size:22px;color:var(--white);font-weight:700;text-align:center}
+.sub-desc{font-size:14px;color:rgba(196,232,212,.55);text-align:center;line-height:1.6;margin:4px 0 8px}
+.sub-price{background:rgba(232,160,32,.15);border-radius:13px;padding:13px;text-align:center;border:1px solid rgba(232,160,32,.25)}
+.sub-price-val{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--amber)}
+.sub-price-lbl{font-size:13px;color:rgba(196,232,212,.5);margin-top:2px}
+.sub-feats{display:flex;flex-direction:column;gap:7px}
+.sub-feat{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(196,232,212,.7)}
+.sub-feat-dot{width:6px;height:6px;border-radius:50%;background:var(--g5);flex-shrink:0}
+.sub-btns{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.sub-btn-main{background:var(--amber);color:var(--g0);border:none;border-radius:14px;padding:15px;font:600 16px 'DM Sans',sans-serif;cursor:pointer;width:100%}
+.sub-btn-skip{background:none;border:none;font:500 14px 'DM Sans',sans-serif;color:rgba(196,232,212,.4);cursor:pointer;padding:6px}
+
+/* ── PROFILE SCREEN ── */
+#screen-profile{background:var(--cream)}
+.prof-hdr{background:var(--g1);padding:44px 22px 22px;border-radius:0 0 26px 26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.prof-av-wrap{position:relative;cursor:pointer}
+.prof-av{width:80px;height:80px;border-radius:50%;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;color:var(--white);border:3px solid rgba(196,232,212,.25);overflow:hidden}
+.prof-av img{width:100%;height:100%;object-fit:cover}
+.prof-edit-badge{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid var(--g1)}
+.prof-name{font-family:'Fraunces',serif;font-size:22px;color:var(--white);font-weight:600}
+.prof-mobile{font-size:13px;color:rgba(196,232,212,.5)}
+.sub-badge{background:rgba(232,160,32,.2);border:1px solid rgba(232,160,32,.35);border-radius:20px;padding:4px 13px;font-size:12px;font-weight:600;color:var(--amber)}
+.prof-row{display:flex;align-items:center;gap:13px;padding:14px 16px;border-bottom:1px solid var(--cream2);cursor:pointer}
+.prof-row:last-child{border:none}
+.prof-row-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.prof-row-lbl{font-size:15px;font-weight:600;color:var(--txt);flex:1}
+.prof-row-sub{font-size:12px;color:var(--txt3);margin-top:1px}
+.prof-arrow{color:var(--txt3);font-size:18px}
+
+/* sub detail card */
+.sub-detail{background:var(--g1);border-radius:16px;padding:16px;margin:0 16px}
+.sub-detail-title{font-size:12px;font-weight:600;color:rgba(196,232,212,.5);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.sub-detail-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sub-detail-lbl{font-size:14px;color:rgba(196,232,212,.65)}
+.sub-detail-val{font-size:14px;font-weight:600;color:var(--white)}
+
+/* ── REPORT SIREN ── */
+.report-bar{display:flex;align-items:center;justify-content:space-between;background:var(--red-lt);border:1.5px solid rgba(232,92,74,.25);border-radius:14px;padding:10px 14px}
+.report-bar-txt{font-size:13px;font-weight:600;color:var(--red)}
+.report-bar-sub{font-size:11px;color:rgba(232,92,74,.65);margin-top:1px}
+.report-btn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:opacity .15s;flex-shrink:0}
+.report-btn:active{opacity:.85}
+
+/* Report sheet */
+.rep-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--cream);border-radius:26px 26px 0 0;z-index:600;transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:0 -8px 40px rgba(0,0,0,.26);display:flex;flex-direction:column}
+.rep-sheet.open{transform:translateY(0)}
+.rep-inner{padding:0 20px 32px;display:flex;flex-direction:column;gap:13px}
+
+/* Type grid */
+.rep-type-row{display:flex;gap:7px}
+.rep-type{flex:1;background:var(--cream2);border:1.5px solid var(--cream3);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .14s;font-family:'DM Sans',sans-serif}
+.rep-type:active{transform:scale(.95)}
+.rep-type.sel{border-color:var(--red);background:var(--red-lt)}
+.rep-type.sel .rep-type-lbl{color:var(--red)}
+.rep-type-lbl{font-size:11px;font-weight:600;color:var(--txt2)}
+
+/* Governorate chips */
+.gov-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.gov-chip-r{background:var(--cream2);border:1.5px solid var(--cream3);border-radius:20px;padding:7px 13px;font:600 12px 'DM Sans',sans-serif;color:var(--txt2);cursor:pointer;transition:all .14s}
+.gov-chip-r.sel{background:var(--g-faint);border-color:var(--g3);color:var(--g3)}
+.gov-chip-r:active{transform:scale(.96)}
+
+/* success state */
+.rep-success{display:flex;flex-direction:column;align-items:center;padding:28px 20px 32px;text-align:center;gap:10px}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:50%;transform:translateY(-50%);left:calc(50% + 218px);width:226px;display:flex;flex-direction:column;gap:8px}
+.sb-h{font-family:'Fraunces',serif;font-size:16px;color:rgba(255,255,255,.85);margin-bottom:1px}
+.sb-s{font-size:12px;color:rgba(196,232,212,.38);margin-bottom:4px}
+.sb-c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:10px 12px;cursor:pointer;transition:background .14s}
+.sb-c:hover{background:rgba(255,255,255,.11)}
+.sb-c.hi{background:rgba(74,223,138,.11);border-color:rgba(74,223,138,.26)}
+.sb-ct{font-size:13px;font-weight:600;color:rgba(255,255,255,.86);margin-bottom:2px}
+.sb-cd{font-size:11px;color:rgba(196,232,212,.46);line-height:1.4}
+@media(max-width:740px){.sidebar{display:none}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="notch"></div>
+
+  <!-- ══════ SPLASH ══════ -->
+  <div class="screen active" id="ob-splash" style="background:var(--g0);align-items:center;justify-content:center;text-align:center;padding:32px">
+    <div class="fi" style="width:76px;height:76px;background:var(--g2);border-radius:24px;display:flex;align-items:center;justify-content:center;margin-bottom:26px;box-shadow:0 0 0 14px rgba(74,223,138,.07)">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="M19 4L5 10v11c0 8.5 5.8 16.4 14 18.5C27.2 37.4 33 29.5 33 21V10L19 4z" stroke="#c4e8d4" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 19l4 4L25 14" stroke="#4cdf8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="fi2" style="font-family:'Fraunces',serif;font-size:42px;font-weight:700;color:var(--white);line-height:1">Waqaya</div>
+    <div class="fi2" style="font-size:24px;color:var(--g-pale);margin:8px 0 14px;direction:rtl">وقاية</div>
+    <div class="fi3" style="font-size:15px;color:rgba(196,232,212,.52);line-height:1.65;max-width:240px;margin-bottom:48px">Tell your family you're safe.<br>One tap. They'll know.</div>
+    <button class="btn-p fi4" style="width:auto;padding:15px 40px" onclick="goTo('ob-step1')">Get Started →</button>
+    <p style="color:rgba(196,232,212,.2);font-size:11px;margin-top:18px">Kuwait · كويت</p>
+  </div>
+
+  <!-- ══════ STEP 1 — NAME ══════ -->
+  <div class="screen" id="ob-step1">
+    <div class="ob-wrap">
+      <div class="step-dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="ob-ic">👋</div>
+      <div class="ob-q">What's your name?</div>
+      <div class="ob-hint">This is how your circle sees you when you send them an update.</div>
+      <input class="ob-inp" id="inp-name" type="text" placeholder="Full name" autocomplete="off" oninput="ck1()">
+      <div class="ob-act">
+        <button class="btn-p" id="btn1" onclick="goTo('ob-step2')" disabled>Continue →</button>
+      </div>
+      <div class="ob-priv">Your data stays private and is never sold.</div>
+    </div>
+  </div>
+
+  <!-- ══════ STEP 2 — MOBILE ══════ -->
+  <div class="screen" id="ob-step2">
+    <div class="ob-wrap">
+      <div class="step-dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+      <div class="ob-ic">📱</div>
+      <div class="ob-q">Your mobile number</div>
+      <div class="ob-hint">We'll send a one-time code to verify. Only visible to people you invite.</div>
+      <div class="pfx-wrap">
+        <span class="pfx">+965</span>
+        <input class="ob-inp pl" id="inp-mob" type="tel" placeholder="XXXX XXXX" maxlength="9" oninput="ck2()">
+      </div>
+      <div class="ob-act">
+        <button class="btn-p" id="btn2" onclick="goTo('ob-step3')" disabled>Send Code →</button>
+        <button class="btn-g" onclick="goTo('ob-step1')">← Back</button>
+      </div>
+      <div class="ob-priv">Used only for verification. Never shared.</div>
+    </div>
+  </div>
+
+  <!-- ══════ STEP 3 — CIVIL ID ══════ -->
+  <div class="screen" id="ob-step3">
+    <div class="ob-wrap">
+      <div class="step-dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+      <div class="ob-ic">🪪</div>
+      <div class="ob-q">Civil ID number</div>
+      <div class="ob-hint">Verifies you are a real Kuwait resident. Encrypted on your device only.</div>
+      <input class="ob-inp" id="inp-cid" type="number" placeholder="12-digit Civil ID" oninput="ck3()">
+      <div class="sec-box">
+        <span style="font-size:16px;flex-shrink:0">🔒</span>
+        <span style="font-size:12px;color:rgba(196,232,212,.4);line-height:1.6">Your Civil ID is encrypted with AES-256 and stored locally. Waqaya never transmits your identity data.</span>
+      </div>
+      <div class="ob-act" style="padding-top:16px">
+        <button class="btn-p" id="btn3" onclick="finish()" disabled>Create My Account →</button>
+        <button class="btn-g" onclick="goTo('ob-step2')">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ HOME ══════ -->
+  <div class="screen" id="screen-home" style="background:var(--cream)">
+    <div class="h-hdr">
+      <div class="h-top">
+        <div><div class="h-greet">Good morning</div><div class="h-name" id="h-name">Ahmad</div></div>
+        <div class="av" id="h-av" style="width:40px;height:40px;background:var(--g3);font-size:15px;cursor:pointer" onclick="goTo('screen-profile')">A</div>
+      </div>
+      <div class="spill">
+        <div class="sdot"></div>
+        <div class="st-txt">You're safe</div>
+        <div class="st-tm">Updated 8:32 AM</div>
+      </div>
+    </div>
+    <div class="sbody">
+      <div class="alert-bar">
+        <span>🔔</span>
+        <div><div style="font-size:13px;font-weight:600;color:#fff">Siren reported — Hawalli</div><div style="font-size:11px;color:rgba(255,255,255,.7)">Check your circle's status</div></div>
+      </div>
+
+      <!-- Report siren bar -->
+      <div class="report-bar">
+        <div>
+          <div class="report-bar-txt">🚨 Hear something? Report it</div>
+          <div class="report-bar-sub">Anonymous · helps alert everyone nearby</div>
+        </div>
+        <button class="report-btn" onclick="openReportSheet()">Report</button>
+      </div>
+      <div class="safe-wrap">
+        <button class="safe-btn" onclick="showConfirmSafe()">
+          <svg viewBox="0 0 36 36" fill="none"><path d="M18 3L4 9v10c0 8 5.5 15.5 14 17.5C26.5 34.5 32 27 32 19V9L18 3z" fill="rgba(196,232,212,.12)" stroke="#c4e8d4" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 18l3.8 3.8L24 13" stroke="#4cdf8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:13px;font-weight:600;color:var(--white)">I'm Safe</span>
+        </button>
+        <div style="font-size:12px;color:var(--txt3);text-align:center">Tap to notify your circle you're okay</div>
+      </div>
+      <div class="mini-row">
+        <button class="mini-btn" onclick="goTo('screen-arrived')">
+          <div style="font-size:22px">📍</div><div style="font-size:12px;font-weight:600;color:var(--txt)">I've Arrived</div><div style="font-size:11px;color:var(--txt3)">Office · Home</div>
+        </button>
+        <button class="mini-btn" onclick="goTo('screen-circle')">
+          <div style="font-size:22px">👥</div><div style="font-size:12px;font-weight:600;color:var(--txt)">My Circle</div><div style="font-size:11px;color:var(--txt3)" id="home-circle-count">5 people</div>
+        </button>
+      </div>
+      <div class="sec-lbl">My Circle</div>
+      <div class="card" id="home-circle-list"></div>
+    </div>
+    <div class="bnav">
+      <button class="bnav-i act"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></button>
+      <button class="bnav-i" onclick="goTo('screen-arrived')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 018 8c0 5.5-8 13-8 13S4 15.5 4 10a8 8 0 018-8z"/></svg><span>Arrive</span></button>
+      <button class="bnav-i" onclick="goTo('screen-circle')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2.5"/><path d="M6.5 19c.7-2.8 3-4.8 5.5-4.8s4.8 2 5.5 4.8"/></svg><span>Circle</span></button>
+      <button class="bnav-i" onclick="goTo('screen-notif')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span>Alerts</span></button>
+    </div>
+    <!-- I'm Safe confirm dialog -->
+    <div class="confirm-overlay" id="conf-safe">
+      <div class="confirm-box">
+        <div class="confirm-icon">🛡️</div>
+        <div class="confirm-title">Send check-in?</div>
+        <div class="confirm-sub">Your circle will be notified that you're safe right now.</div>
+        <div class="confirm-who" id="conf-safe-who">Notifying 5 people</div>
+        <div class="confirm-btns">
+          <button class="conf-no" onclick="closeConfSafe()">Cancel</button>
+          <button class="conf-yes" onclick="sendSafe()">Yes, I'm Safe ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Siren backdrop + sheet -->
+    <div class="backdrop" id="bd-report" onclick="closeReportSheet()"></div>
+    <div class="rep-sheet" id="sh-report">
+      <div class="sh-handle"></div>
+      <!-- Normal state -->
+      <div id="rep-form" class="rep-inner">
+        <div style="display:flex;align-items:center;gap:10px;padding-top:4px">
+          <span style="font-size:22px">🚨</span>
+          <div>
+            <div style="font-family:'Fraunces',serif;font-size:20px;color:var(--txt);font-weight:600">Report an incident</div>
+            <div style="font-size:13px;color:var(--txt3);margin-top:1px">Anonymous · 5-minute cooldown</div>
+          </div>
+        </div>
+
+        <!-- Type -->
+        <div>
+          <div class="f-lbl">What are you reporting?</div>
+          <div class="rep-type-row" id="rep-types">
+            <div class="rep-type sel" onclick="selRepType(this,'siren')"><span style="font-size:22px">🚨</span><span class="rep-type-lbl">Siren</span></div>
+            <div class="rep-type" onclick="selRepType(this,'fire')"><span style="font-size:22px">🔥</span><span class="rep-type-lbl">Fire</span></div>
+            <div class="rep-type" onclick="selRepType(this,'flood')"><span style="font-size:22px">💧</span><span class="rep-type-lbl">Flood</span></div>
+            <div class="rep-type" onclick="selRepType(this,'accident')"><span style="font-size:22px">🚗</span><span class="rep-type-lbl">Accident</span></div>
+            <div class="rep-type" onclick="selRepType(this,'other')"><span style="font-size:22px">❓</span><span class="rep-type-lbl">Other</span></div>
+          </div>
+        </div>
+
+        <!-- Governorate -->
+        <div>
+          <div class="f-lbl">Your area</div>
+          <div class="gov-wrap" id="rep-govs">
+            <div class="gov-chip-r" onclick="selRepGov(this,'Al Asimah')">Al Asimah</div>
+            <div class="gov-chip-r" onclick="selRepGov(this,'Hawalli')">Hawalli</div>
+            <div class="gov-chip-r" onclick="selRepGov(this,'Farwaniya')">Farwaniya</div>
+            <div class="gov-chip-r" onclick="selRepGov(this,'Ahmadi')">Ahmadi</div>
+            <div class="gov-chip-r" onclick="selRepGov(this,'Jahra')">Jahra</div>
+            <div class="gov-chip-r" onclick="selRepGov(this,'Mubarak')">Mubarak</div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <div class="f-lbl">Note <span style="font-weight:400;color:var(--txt3)">(optional)</span></div>
+          <input class="f-inp" id="rep-note" type="text" placeholder="e.g. Heard near Salmiya, saw smoke…">
+        </div>
+
+        <!-- How it works -->
+        <div style="background:var(--amber-lt);border-radius:12px;padding:11px 13px;display:flex;gap:8px;align-items:flex-start">
+          <span style="font-size:15px;flex-shrink:0">💡</span>
+          <div style="font-size:12px;color:#7a4e00;line-height:1.6"><strong>How it works:</strong> If 5+ people report from the same area within 10 minutes, everyone in that area gets an automatic alert — no waiting for admin approval.</div>
+        </div>
+
+        <!-- Submit -->
+        <button id="rep-submit-btn" onclick="submitReport()" style="background:var(--red);color:#fff;border:none;border-radius:13px;padding:15px;font:600 16px 'DM Sans',sans-serif;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px">
+          <span>🚨</span> Submit report
+        </button>
+        <div style="font-size:11px;color:var(--txt3);text-align:center;margin-top:-6px">Your identity is never shared with other users</div>
+      </div>
+
+      <!-- Success state -->
+      <div id="rep-success" class="rep-success" style="display:none">
+        <div style="font-size:52px">✅</div>
+        <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--txt);font-weight:600">Report submitted</div>
+        <div style="font-size:14px;color:var(--txt2);line-height:1.65;max-width:260px">Thank you. If others nearby report the same thing, everyone will be alerted automatically.</div>
+        <div id="rep-count-msg" style="background:var(--g-faint);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--g3);margin-top:4px">You are report #1 from your area today</div>
+        <button onclick="closeReportSheet()" style="background:var(--g3);color:#fff;border:none;border-radius:13px;padding:14px 36px;font:600 15px 'DM Sans',sans-serif;cursor:pointer;margin-top:8px">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ CIRCLE ══════ -->
+  <div class="screen" id="screen-circle" style="background:var(--g0)">
+    <div class="circ-hdr">
+      <div><div style="font-family:'Fraunces',serif;font-size:20px;color:var(--white);font-weight:600">My Circle</div><div style="font-size:12px;color:rgba(196,232,212,.36);margin-top:2px" id="circ-sub">دائرتي · 5 members</div></div>
+      <button class="add-fab" onclick="tryAddMember()">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><line x1="6.5" y1="1" x2="6.5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="6.5" x2="12" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Add
+      </button>
+    </div>
+    <div class="canvas-wrap" id="canvas">
+      <div class="orbit" style="width:148px;height:148px"></div>
+      <div class="orbit" style="width:256px;height:256px"></div>
+      <div class="orbit" style="width:324px;height:324px;opacity:.05"></div>
+      <div class="me-node">
+        <div class="me-av"><svg viewBox="0 0 28 28" fill="none"><path d="M14 2L2 7.5v9C2 22 6.4 28.2 14 30c7.6-1.8 12-8 12-13.5v-9L14 2z" fill="rgba(196,232,212,.14)" stroke="#c4e8d4" stroke-width="1.5"/><path d="M9 14l3.5 3.5L19 11" stroke="#4cdf8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="me-lbl" id="me-lbl">You</div>
+      </div>
+      <div id="mlayer"></div>
+    </div>
+    <div style="background:rgba(8,20,15,.88);padding:8px 18px 6px;flex-shrink:0"><div style="font-size:12px;color:rgba(196,232,212,.28);text-align:center">Tap a person to view their status · free plan: 5 people max</div></div>
+    <div class="bnav bnav-dk">
+      <button class="bnav-i" onclick="goTo('screen-home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></button>
+      <button class="bnav-i" onclick="goTo('screen-arrived')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 018 8c0 5.5-8 13-8 13S4 15.5 4 10a8 8 0 018-8z"/></svg><span>Arrive</span></button>
+      <button class="bnav-i act"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2.5"/><path d="M6.5 19c.7-2.8 3-4.8 5.5-4.8s4.8 2 5.5 4.8"/></svg><span>Circle</span></button>
+      <button class="bnav-i" onclick="goTo('screen-notif')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span>Alerts</span></button>
+    </div>
+    <div class="backdrop" id="bd-circle" onclick="closeCircleSheets()"></div>
+    <!-- Add member sheet -->
+    <div class="sheet" id="sh-add">
+      <div class="sh-handle"></div>
+      <div class="sh-inner">
+        <div class="sh-title">Add to circle</div>
+        <div><div class="f-lbl">Name</div><input class="f-inp" id="add-name" type="text" placeholder="Their full name"></div>
+        <div><div class="f-lbl">Mobile number</div><input class="f-inp" id="add-mob" type="tel" placeholder="+965 XXXX XXXX"></div>
+        <div>
+          <div class="f-lbl">Relationship</div>
+          <div class="rel-grid">
+            <div class="rel-chip" onclick="selRel(this,'Wife')"><div class="rel-ic">💑</div><div class="rel-lbl">Wife</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Husband')"><div class="rel-ic">👨</div><div class="rel-lbl">Husband</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Child')"><div class="rel-ic">👶</div><div class="rel-lbl">Child</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Parent')"><div class="rel-ic">👴</div><div class="rel-lbl">Parent</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Sibling')"><div class="rel-ic">🧑‍🤝‍🧑</div><div class="rel-lbl">Sibling</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Relative')"><div class="rel-ic">👨‍👩‍👧</div><div class="rel-lbl">Relative</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Friend')"><div class="rel-ic">🤝</div><div class="rel-lbl">Friend</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Colleague')"><div class="rel-ic">💼</div><div class="rel-lbl">Colleague</div></div>
+            <div class="rel-chip" onclick="selRel(this,'Other')"><div class="rel-ic">👤</div><div class="rel-lbl">Other</div></div>
+          </div>
+        </div>
+        <div class="sh-btns">
+          <button class="sh-cancel" onclick="closeCircleSheets()">Cancel</button>
+          <button class="sh-save" onclick="addMember()">Add to Circle ✓</button>
+        </div>
+      </div>
+    </div>
+    <!-- Member detail sheet -->
+    <div class="sheet" id="sh-mem">
+      <div class="sh-handle"></div>
+      <div class="sh-inner">
+        <div class="mem-top">
+          <div class="mem-big-av" id="mem-av">F</div>
+          <div class="mem-nm" id="mem-nm">Fatima</div>
+          <div class="mem-rel-tag" id="mem-rel">Wife</div>
+        </div>
+        <div style="background:var(--cream2);border-radius:13px;padding:12px 14px">
+          <div style="font-size:12px;color:var(--txt3);margin-bottom:3px">Last update</div>
+          <div id="mem-stat" style="font-size:15px;font-weight:600;color:var(--txt)">Arrived at Office · 8:47 AM</div>
+        </div>
+        <div class="mem-acts">
+          <button class="mem-act"><div style="font-size:20px">📞</div><div style="font-size:11px;font-weight:600;color:var(--txt2)">Call</div></button>
+          <button class="mem-act"><div style="font-size:20px">💬</div><div style="font-size:11px;font-weight:600;color:var(--txt2)">Message</div></button>
+          <button class="mem-act" onclick="sendPing()"><div style="font-size:20px">🔔</div><div style="font-size:11px;font-weight:600;color:var(--txt2)">Ping</div></button>
+          <button class="mem-act" onclick="removeMem()"><div style="font-size:20px">🗑️</div><div style="font-size:11px;font-weight:600;color:var(--red)">Remove</div></button>
+        </div>
+      </div>
+    </div>
+    <!-- Subscribe modal -->
+    <div class="sub-overlay" id="sub-modal">
+      <div class="sub-box">
+        <div class="sub-crown">👑</div>
+        <div class="sub-title">Upgrade to Pro</div>
+        <div class="sub-desc">You've reached the 5-person limit on the free plan. Upgrade to add unlimited people to your circle.</div>
+        <div class="sub-price"><div class="sub-price-val">1 KWD</div><div class="sub-price-lbl">per month · cancel anytime</div></div>
+        <div class="sub-feats">
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Unlimited circle members</div>
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Priority alerts — delivered first</div>
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Location sharing (2-hour window)</div>
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Notification history — 30 days</div>
+        </div>
+        <div class="sub-btns">
+          <button class="sub-btn-main" onclick="closeSubModal()">Subscribe for 1 KWD / month</button>
+          <button class="sub-btn-skip" onclick="closeSubModal()">Maybe later</button>
+        </div>
+      </div>
+    </div>
+    <!-- Ping sent overlay -->
+    <div class="ping-overlay" id="ping-overlay">
+      <div class="ping-box">
+        <div style="font-size:44px">🔔</div>
+        <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--white);font-weight:600">Ping sent!</div>
+        <div style="font-size:14px;color:rgba(196,232,212,.6);line-height:1.6" id="ping-msg">Fatima has been pinged. She'll get a notification asking if she's safe.</div>
+        <button onclick="closePing()" style="background:var(--g3);border:none;border-radius:13px;padding:13px 28px;font:600 15px 'DM Sans',sans-serif;color:var(--white);cursor:pointer;margin-top:6px">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ ARRIVED ══════ -->
+  <div class="screen" id="screen-arrived" style="background:var(--cream)">
+    <div style="background:var(--g1);padding:44px 22px 18px;border-radius:0 0 26px 26px">
+      <div style="font-family:'Fraunces',serif;font-size:23px;color:var(--white);font-weight:600">I've Arrived</div>
+      <div style="font-size:13px;color:rgba(196,232,212,.48);margin-top:3px">Let your circle know you got there safely</div>
+    </div>
+    <div class="sbody">
+      <div class="sec-lbl">Saved places</div>
+      <div class="card" id="arrived-places-list"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px dashed var(--cream3);border-radius:var(--r);cursor:pointer" onclick="openAddPlace(null)">
+        <div style="width:44px;height:44px;border-radius:13px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--txt3)">＋</div>
+        <div><div style="font-size:14px;font-weight:600;color:var(--txt3)">Add a place</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">Pin on map · choose who to notify</div></div>
+      </div>
+    </div>
+    <div class="bnav">
+      <button class="bnav-i" onclick="goTo('screen-home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></button>
+      <button class="bnav-i act"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 018 8c0 5.5-8 13-8 13S4 15.5 4 10a8 8 0 018-8z"/></svg><span>Arrive</span></button>
+      <button class="bnav-i" onclick="goTo('screen-circle')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2.5"/><path d="M6.5 19c.7-2.8 3-4.8 5.5-4.8s4.8 2 5.5 4.8"/></svg><span>Circle</span></button>
+      <button class="bnav-i" onclick="goTo('screen-notif')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span>Alerts</span></button>
+    </div>
+    <!-- Confirm arrive dialog -->
+    <div class="confirm-overlay" id="conf-arrive">
+      <div class="confirm-box">
+        <div class="confirm-icon" id="conf-arrive-icon">🏢</div>
+        <div class="confirm-title">Send check-in?</div>
+        <div class="confirm-sub">Let your circle know you've arrived safely at <strong id="conf-arrive-name">Office</strong>.</div>
+        <div class="confirm-who" id="conf-arrive-who">Notifying Fatima, Khalid</div>
+        <div class="confirm-btns">
+          <button class="conf-no" onclick="closeConfArrive()">Cancel</button>
+          <button class="conf-yes" onclick="confirmArrive()">Yes, I've Arrived ✓</button>
+        </div>
+      </div>
+    </div>
+    <!-- Backdrop for add/edit place -->
+    <div class="backdrop" id="bd-place" onclick="closeAddPlace()"></div>
+    <!-- Add / Edit Place Sheet -->
+    <div class="place-sheet" id="sh-place">
+      <div class="sh-handle"></div>
+      <div style="padding:13px 20px 8px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+        <div class="sh-title" id="sh-place-title">Add a place</div>
+        <button onclick="closeAddPlace()" style="background:var(--cream2);border:none;border-radius:50%;width:28px;height:28px;font-size:17px;cursor:pointer;color:var(--txt2)">×</button>
+      </div>
+      <div class="ps-inner">
+        <div><div class="f-lbl">Place name</div><input class="f-inp" id="place-name" type="text" placeholder="e.g. Office, Parents' house…"></div>
+        <div>
+          <div class="f-lbl">Icon</div>
+          <div class="emoji-grid" id="emoji-grid">
+            <div class="emoji-btn sel" onclick="selEmoji(this,'🏢')">🏢</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🏠')">🏠</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🕌')">🕌</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🏫')">🏫</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🏥')">🏥</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🛒')">🛒</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🏋️')">🏋️</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'☕')">☕</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🏖️')">🏖️</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🚗')">🚗</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'👨‍👩‍👧')">👨‍👩‍👧</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'📍')">📍</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'🌳')">🌳</div>
+            <div class="emoji-btn" onclick="selEmoji(this,'⚽')">⚽</div>
+          </div>
+        </div>
+        <div>
+          <div class="f-lbl" style="margin-bottom:7px">Pin on map <span style="color:var(--txt3);font-weight:400">(tap to place — saved offline)</span></div>
+          <div class="map-wrap" id="map-wrap" style="height:164px" onclick="pinMap(event)">
+            <svg width="100%" height="164" viewBox="0 0 340 164" fill="none">
+              <rect width="340" height="164" fill="#b8d8e8"/>
+              <path d="M58 27L78 17L118 15L153 19L184 15L210 22L232 17L256 25L270 43L278 63L274 83L262 99L246 113L230 126L214 139L198 149L182 154L166 156L152 152L141 145L130 135L117 121L103 107L90 92L76 77L64 62L55 47Z" fill="#c8d8a8"/>
+              <path d="M152 156L152 77L200 47" stroke="#d4c890" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity=".45"/>
+              <path d="M76 77L152 77L232 77" stroke="#d4c890" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity=".45"/>
+              <circle cx="185" cy="57" r="4" fill="#e8824a" opacity=".75"/>
+              <text x="193" y="61" font-size="9" fill="#5a4020" font-family="sans-serif" font-weight="600">Kuwait City</text>
+              <circle cx="128" cy="89" r="2.5" fill="#666" opacity=".5"/><text x="100" y="102" font-size="8" fill="#555" font-family="sans-serif" opacity=".65">Farwaniya</text>
+              <circle cx="158" cy="109" r="2.5" fill="#666" opacity=".5"/><text x="146" y="123" font-size="8" fill="#555" font-family="sans-serif" opacity=".65">Ahmadi</text>
+              <circle cx="200" cy="83" r="2.5" fill="#666" opacity=".5"/><text x="204" y="87" font-size="8" fill="#555" font-family="sans-serif" opacity=".65">Hawalli</text>
+              <circle cx="108" cy="67" r="2.5" fill="#666" opacity=".5"/><text x="66" y="71" font-size="8" fill="#555" font-family="sans-serif" opacity=".65">Jahra</text>
+            </svg>
+            <div class="map-hint-lbl" id="map-hint-lbl">Tap to pin your location</div>
+            <div id="map-pin-el" class="map-pin" style="display:none">
+              <svg width="24" height="32" viewBox="0 0 24 32" fill="none"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#e85c4a"/><circle cx="12" cy="12" r="4.5" fill="white"/></svg>
+            </div>
+          </div>
+          <div id="pin-label" style="font-size:11px;color:var(--txt3);margin-top:5px;text-align:center;min-height:14px"></div>
+        </div>
+        <div>
+          <div class="sel-all-row">
+            <div class="f-lbl" style="margin-bottom:0">Who to notify on arrival</div>
+            <button class="sel-all-btn" onclick="toggleAllNotify()">Select all</button>
+          </div>
+          <div class="notify-chips" id="notify-chips" style="margin-top:9px"></div>
+        </div>
+        <div id="sh-place-delete-wrap" style="display:none">
+          <button class="sh-danger" onclick="deletePlace()">🗑️  Delete this place</button>
+        </div>
+        <div class="sh-btns">
+          <button class="sh-cancel" onclick="closeAddPlace()">Cancel</button>
+          <button class="sh-save" onclick="savePlace()">Save Place ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SENT ══════ -->
+  <div class="screen" id="screen-sent" style="background:var(--g0);align-items:center;justify-content:center;text-align:center;padding:28px">
+    <div class="sent-ring"><div style="font-size:46px">🛡️</div></div>
+    <div style="font-family:'Fraunces',serif;font-size:27px;color:var(--white);font-weight:700;margin-bottom:7px" id="sent-title">They know you're safe</div>
+    <div style="font-size:15px;color:rgba(196,232,212,.56);margin-bottom:24px;line-height:1.6" id="sent-sub">Your circle has been notified.</div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:100%;padding:0 24px;margin-bottom:28px" id="sent-list"></div>
+    <button onclick="goTo('screen-home')" style="background:var(--amber);color:var(--g0);border:none;border-radius:14px;padding:14px 36px;font:600 16px 'DM Sans',sans-serif;cursor:pointer">Done</button>
+  </div>
+
+  <!-- ══════ ALERTS / NOTIFICATIONS ══════ -->
+  <div class="screen" id="screen-notif" style="background:var(--cream)">
+    <div style="background:var(--g1);padding:44px 22px 18px;border-radius:0 0 26px 26px">
+      <div style="font-family:'Fraunces',serif;font-size:23px;color:var(--white);font-weight:600">Updates</div>
+      <div style="font-size:13px;color:rgba(196,232,212,.48);margin-top:3px">From your circle today</div>
+    </div>
+    <div class="sbody">
+      <div class="card fi" style="padding:13px;border-left:4px solid var(--g5)">
+        <div style="display:flex;gap:10px"><div style="width:38px;height:38px;border-radius:11px;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🛡️</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--txt)">Ahmad is safe</div><div style="font-size:13px;color:var(--txt2);margin-top:2px;line-height:1.5">Ahmad tapped "I'm Safe" during the Hawalli alert.</div><div style="font-size:11px;color:var(--txt3);margin-top:5px">9:14 AM · Just now</div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="showConfirmSafe()" style="background:var(--g-faint);color:var(--g3);border:none;border-radius:20px;padding:5px 11px;font:600 12px 'DM Sans',sans-serif;cursor:pointer">I'm Safe too ✓</button><button style="background:var(--cream2);color:var(--txt2);border:none;border-radius:20px;padding:5px 11px;font:600 12px 'DM Sans',sans-serif;cursor:pointer">👍 Seen</button></div></div></div>
+      </div>
+      <div class="card fi2" style="padding:13px;border-left:4px solid var(--amber)">
+        <div style="display:flex;gap:10px"><div style="width:38px;height:38px;border-radius:11px;background:var(--amber-lt);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📍</div><div><div style="font-size:14px;font-weight:600;color:var(--txt)">Fatima arrived at Office</div><div style="font-size:13px;color:var(--txt2);margin-top:2px">Fatima reached her office safely.</div><div style="font-size:11px;color:var(--txt3);margin-top:5px">8:47 AM</div></div></div>
+      </div>
+      <div class="card fi3" style="padding:13px;border-left:4px solid var(--red)">
+        <div style="display:flex;gap:10px"><div style="width:38px;height:38px;border-radius:11px;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">⚠️</div><div><div style="font-size:14px;font-weight:600;color:var(--txt)">Siren reported — Hawalli</div><div style="font-size:13px;color:var(--txt2);margin-top:2px;line-height:1.5">Unconfirmed. Stay alert and check your circle.</div><div style="font-size:11px;color:var(--txt3);margin-top:5px">9:02 AM · Civil Defense KW</div></div></div>
+      </div>
+    </div>
+    <div class="bnav">
+      <button class="bnav-i" onclick="goTo('screen-home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></button>
+      <button class="bnav-i" onclick="goTo('screen-arrived')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 018 8c0 5.5-8 13-8 13S4 15.5 4 10a8 8 0 018-8z"/></svg><span>Arrive</span></button>
+      <button class="bnav-i" onclick="goTo('screen-circle')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2.5"/><path d="M6.5 19c.7-2.8 3-4.8 5.5-4.8s4.8 2 5.5 4.8"/></svg><span>Circle</span></button>
+      <button class="bnav-i act"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span>Alerts</span></button>
+    </div>
+  </div>
+
+  <!-- ══════ PROFILE ══════ -->
+  <div class="screen" id="screen-profile" style="background:var(--cream)">
+    <div class="prof-hdr">
+      <div class="prof-av-wrap" onclick="changePhoto()">
+        <div class="prof-av" id="prof-av">A</div>
+        <div class="prof-edit-badge">✏️</div>
+      </div>
+      <div class="prof-name" id="prof-name">Ahmad</div>
+      <div class="prof-mobile">+965 9XXX XXXX</div>
+      <div class="sub-badge" id="prof-sub-badge">Free plan</div>
+    </div>
+    <div class="sbody">
+      <div class="sub-detail">
+        <div class="sub-detail-title">Subscription</div>
+        <div class="sub-detail-row"><span class="sub-detail-lbl">Plan</span><span class="sub-detail-val" id="prof-plan-val">Free</span></div>
+        <div class="sub-detail-row"><span class="sub-detail-lbl">Circle members</span><span class="sub-detail-val" id="prof-members-val">5 / 5 max</span></div>
+        <div class="sub-detail-row" style="margin-bottom:0"><span class="sub-detail-lbl">Renews</span><span class="sub-detail-val">—</span></div>
+        <button onclick="openSubFromProfile()" style="background:var(--amber);border:none;border-radius:12px;padding:11px;font:600 14px 'DM Sans',sans-serif;color:var(--g0);cursor:pointer;width:100%;margin-top:12px">Upgrade to Pro · 1 KWD/month</button>
+      </div>
+      <div class="sec-lbl">Account</div>
+      <div class="card">
+        <div class="prof-row" onclick="changePhoto()">
+          <div class="prof-row-ic" style="background:var(--g-faint)">📷</div>
+          <div style="flex:1"><div class="prof-row-lbl">Update photo</div><div class="prof-row-sub">Your circle sees this when you send updates</div></div>
+          <span class="prof-arrow">›</span>
+        </div>
+        <div class="prof-row">
+          <div class="prof-row-ic" style="background:var(--amber-lt)">🔔</div>
+          <div style="flex:1"><div class="prof-row-lbl">Notification settings</div><div class="prof-row-sub">Alert types and sounds</div></div>
+          <span class="prof-arrow">›</span>
+        </div>
+        <div class="prof-row">
+          <div class="prof-row-ic" style="background:#fde8e6">🔒</div>
+          <div style="flex:1"><div class="prof-row-lbl">Privacy & data</div><div class="prof-row-sub">Civil ID, data export, delete account</div></div>
+          <span class="prof-arrow">›</span>
+        </div>
+        <div class="prof-row" style="border:none">
+          <div class="prof-row-ic" style="background:var(--cream2)">ℹ️</div>
+          <div style="flex:1"><div class="prof-row-lbl">About Waqaya</div><div class="prof-row-sub">Version 1.0 · وقاية</div></div>
+          <span class="prof-arrow">›</span>
+        </div>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+    </div>
+    <div class="bnav">
+      <button class="bnav-i" onclick="goTo('screen-home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></button>
+      <button class="bnav-i" onclick="goTo('screen-arrived')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 018 8c0 5.5-8 13-8 13S4 15.5 4 10a8 8 0 018-8z"/></svg><span>Arrive</span></button>
+      <button class="bnav-i" onclick="goTo('screen-circle')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2.5"/><path d="M6.5 19c.7-2.8 3-4.8 5.5-4.8s4.8 2 5.5 4.8"/></svg><span>Circle</span></button>
+      <button class="bnav-i act"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></button>
+    </div>
+    <!-- Sub modal re-used on profile -->
+    <div class="sub-overlay" id="sub-modal-prof">
+      <div class="sub-box">
+        <div class="sub-crown">👑</div>
+        <div class="sub-title">Upgrade to Pro</div>
+        <div class="sub-desc">Unlock unlimited circle members, priority alerts, and location sharing.</div>
+        <div class="sub-price"><div class="sub-price-val">1 KWD</div><div class="sub-price-lbl">per month · cancel anytime</div></div>
+        <div class="sub-feats">
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Unlimited circle members</div>
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Priority alerts — delivered first</div>
+          <div class="sub-feat"><div class="sub-feat-dot"></div>Location sharing (2-hour window)</div>
+        </div>
+        <div class="sub-btns">
+          <button class="sub-btn-main" onclick="closeSubModalProf()">Subscribe for 1 KWD / month</button>
+          <button class="sub-btn-skip" onclick="closeSubModalProf()">Maybe later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /phone -->
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-h">Waqaya</div>
+  <div class="sb-s">Click to preview any screen →</div>
+  <div class="sb-c hi" id="sb-ob-splash" onclick="goTo('ob-splash')"><div class="sb-ct">① Splash</div><div class="sb-cd">Arabic + English first screen</div></div>
+  <div class="sb-c" id="sb-ob-step1" onclick="goTo('ob-step1')"><div class="sb-ct">② Name</div><div class="sb-cd">Onboarding step 1 of 3</div></div>
+  <div class="sb-c" id="sb-ob-step2" onclick="goTo('ob-step2')"><div class="sb-ct">③ Mobile +965</div><div class="sb-cd">OTP step</div></div>
+  <div class="sb-c" id="sb-ob-step3" onclick="goTo('ob-step3')"><div class="sb-ct">④ Civil ID</div><div class="sb-cd">Encrypted · never shared</div></div>
+  <div class="sb-c" id="sb-screen-home" onclick="goTo('screen-home')"><div class="sb-ct">⑤ Home</div><div class="sb-cd">Scrollable circle · confirm dialog</div></div>
+  <div class="sb-c" id="sb-screen-circle" onclick="goTo('screen-circle')"><div class="sb-ct">⑥ Circle ★</div><div class="sb-cd">Orbit · max 5 free · ping · paywall</div></div>
+  <div class="sb-c" id="sb-screen-arrived" onclick="goTo('screen-arrived')"><div class="sb-ct">⑦ I've Arrived</div><div class="sb-cd">Confirm dialog · edit/delete places</div></div>
+  <div class="sb-c" id="sb-screen-sent" onclick="goTo('screen-sent')"><div class="sb-ct">⑧ Sent</div><div class="sb-cd">Done button · no back clutter</div></div>
+  <div class="sb-c" id="sb-screen-profile" onclick="goTo('screen-profile')"><div class="sb-ct">⑨ Profile ★</div><div class="sb-cd">Photo · subscription · settings</div></div>
+</div>
+
+<script>
+// ── State ──
+let cur='ob-splash';
+const FREE_LIMIT=5;
+const members=[
+  {name:'Fatima',rel:'Wife',color:'#e8824a',status:'Arrived at Office · 8:47 AM'},
+  {name:'Khalid',rel:'Friend',color:'#5b8de8',status:'No update today'},
+  {name:'Sara',rel:'Sibling',color:'#8b5ce8',status:'Safe · Yesterday 6:10 PM'},
+  {name:'Yousuf',rel:'Parent',color:'#e87060',status:'Safe this morning'},
+  {name:'Noor',rel:'Colleague',color:'#4aae8a',status:'No update'},
+];
+let places=[
+  {name:'Office',icon:'🏢',pinX:55,pinY:35,notify:[0,1],bg:'#eaf5ee'},
+  {name:'Home',icon:'🏠',pinX:42,pinY:65,notify:[0,1,2,3,4],bg:'#fef3dc'},
+  {name:'Mosque',icon:'🕌',pinX:48,pinY:50,notify:[0,3],bg:'#f0eafe'},
+];
+const relCol={Wife:'#e87060',Husband:'#e87060',Child:'#f5a623',Parent:'#e8824a',Sibling:'#8b5ce8',Relative:'#5b9fe8',Friend:'#5b8de8',Colleague:'#4aae8a',Other:'#888'};
+const relBg={Wife:'#fde8e6',Husband:'#fde8e6',Child:'#fef3dc',Parent:'#fdeee0',Sibling:'#f0eafe',Relative:'#e8f0fe',Friend:'#e8f0fe',Colleague:'#e0f7ea',Other:'#f3f3f3'};
+const placeBgs=['#eaf5ee','#fef3dc','#f0eafe','#e8f0fe','#fdeee0','#fde8e6','#e0f7ea'];
+let selRel_='',actMem=-1;
+let editPlaceIdx=-1,pinX=50,pinY=50,hasPinned=false,selEmoji_='🏢';
+let notifySelected=new Set();
+let pendingArrivePlaceIdx=-1;
+
+// ── Nav ──
+function goTo(id){
+  if(id===cur)return;
+  const p=document.getElementById(cur),n=document.getElementById(id);
+  if(!n)return;
+  p.classList.remove('active');p.classList.add('out');
+  setTimeout(()=>p.classList.remove('out'),320);
+  n.classList.add('active');cur=id;
+  document.querySelectorAll('.sb-c').forEach(c=>c.classList.remove('hi'));
+  const sc=document.getElementById('sb-'+id);if(sc)sc.classList.add('hi');
+  if(id==='screen-circle'){renderCircle();}
+  if(id==='screen-home'){renderHomeCircle();}
+  if(id==='screen-arrived'){renderArrivedList();}
+  if(id==='screen-profile'){renderProfile();}
+}
+
+// ── Onboarding ──
+function ck1(){document.getElementById('btn1').disabled=document.getElementById('inp-name').value.trim().length<2}
+function ck2(){document.getElementById('btn2').disabled=document.getElementById('inp-mob').value.replace(/\s/g,'').length<7}
+function ck3(){document.getElementById('btn3').disabled=document.getElementById('inp-cid').value.trim().length<8}
+function finish(){
+  const n=document.getElementById('inp-name').value.trim()||'Ahmad';
+  document.getElementById('h-name').textContent=n;
+  document.getElementById('h-av').textContent=n[0].toUpperCase();
+  document.getElementById('me-lbl').textContent=n;
+  document.getElementById('prof-name').textContent=n;
+  document.getElementById('prof-av').textContent=n[0].toUpperCase();
+  renderHomeCircle();renderArrivedList();
+  goTo('screen-home');
+}
+
+// ── Home ──
+const badgeCfg=[{cls:'ba',txt:'Arrived ✓'},{cls:'bw',txt:'Waiting'},{cls:'bs',txt:'Safe ✓'},{cls:'ba',txt:'Arrived ✓'},{cls:'bw',txt:'Waiting'}];
+function renderHomeCircle(){
+  const el=document.getElementById('home-circle-list');if(!el)return;
+  el.innerHTML=members.map((m,i)=>{
+    const b=badgeCfg[i%badgeCfg.length];
+    return `<div class="cp-row" style="${i===members.length-1?'border:none':''}">
+      <div class="av" style="width:36px;height:36px;background:${m.color};font-size:14px">${m.name[0]}</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--txt)">${m.name}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">${m.rel} · ${m.status}</div></div>
+      <span class="badge ${b.cls}">${b.txt}</span>
+    </div>`;
+  }).join('');
+  const cc=document.getElementById('home-circle-count');if(cc)cc.textContent=`${members.length} people`;
+}
+
+// ── I'm Safe confirm ──
+function showConfirmSafe(){
+  document.getElementById('conf-safe-who').textContent=`Notifying ${members.length} people`;
+  document.getElementById('conf-safe').classList.add('on');
+}
+function closeConfSafe(){document.getElementById('conf-safe').classList.remove('on')}
+function sendSafe(){
+  closeConfSafe();
+  document.getElementById('sent-title').textContent="They know you're safe";
+  document.getElementById('sent-sub').textContent='Your circle has been notified. Stay calm.';
+  const sl=document.getElementById('sent-list');
+  sl.innerHTML=members.map(m=>`<div class="sent-row"><span style="font-size:14px;color:rgba(196,232,212,.82);font-weight:500">${m.name} (${m.rel})</span><span style="margin-left:auto;color:var(--g5)">✓</span></div>`).join('');
+  goTo('screen-sent');
+}
+
+// ── Arrive confirm ──
+function arrivedAt(i){
+  pendingArrivePlaceIdx=i;
+  const p=places[i];
+  document.getElementById('conf-arrive-icon').textContent=p.icon;
+  document.getElementById('conf-arrive-name').textContent=p.name;
+  const names=p.notify.map(idx=>members[idx]?members[idx].name:'').filter(Boolean);
+  const whoTxt=names.length===members.length?'Everyone in circle':names.join(', ');
+  document.getElementById('conf-arrive-who').textContent='Notifying: '+whoTxt;
+  document.getElementById('conf-arrive').classList.add('on');
+}
+function closeConfArrive(){document.getElementById('conf-arrive').classList.remove('on');pendingArrivePlaceIdx=-1}
+function confirmArrive(){
+  const p=pendingArrivePlaceIdx>=0?places[pendingArrivePlaceIdx]:null;
+  closeConfArrive();
+  document.getElementById('sent-title').textContent=`Arrived at ${p?p.name:'your destination'}`;
+  document.getElementById('sent-sub').textContent='Your circle knows you got there safely.';
+  const notify=p?p.notify:members.map((_,i)=>i);
+  const sl=document.getElementById('sent-list');
+  sl.innerHTML=notify.map(idx=>{const m=members[idx];return m?`<div class="sent-row"><span style="font-size:14px;color:rgba(196,232,212,.82);font-weight:500">${m.name} (${m.rel})</span><span style="margin-left:auto;color:var(--g5)">✓</span></div>`:''}).join('');
+  goTo('screen-sent');
+}
+
+// ── Arrived: places list ──
+function renderArrivedList(){
+  const el=document.getElementById('arrived-places-list');if(!el)return;
+  if(!places.length){el.innerHTML='<div style="padding:16px;text-align:center;font-size:13px;color:var(--txt3)">No saved places yet.</div>';return;}
+  el.innerHTML=places.map((p,i)=>{
+    const names=p.notify.map(idx=>members[idx]?members[idx].name:'').filter(Boolean);
+    const whoTxt=names.length===members.length?'Everyone':names.slice(0,2).join(', ')+(names.length>2?` +${names.length-2}`:'');
+    const isLast=i===places.length-1;
+    return `<div style="display:flex;align-items:center;border-bottom:${isLast?'none':'1px solid var(--cream2)'}">
+      <div class="place-row" style="flex:1;border:none;padding:13px 0 13px 14px" onclick="arrivedAt(${i})">
+        <div class="pic-wrap" style="background:${p.bg||'#f3f3f3'}">${p.icon}</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:600;color:var(--txt)">${p.name}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">Notify: ${whoTxt}</div></div>
+        <span style="color:var(--txt3);font-size:17px;padding-right:4px">›</span>
+      </div>
+      <button onclick="openAddPlace(${i})" style="background:none;border:none;padding:0 6px;cursor:pointer;font-size:16px;color:var(--txt3)" title="Edit">✏️</button>
+      <button onclick="deletePlaceDirect(${i})" style="background:none;border:none;padding:0 12px 0 4px;cursor:pointer;font-size:16px;color:var(--txt3)" title="Delete">🗑️</button>
+    </div>`;
+  }).join('');
+}
+
+function deletePlaceDirect(i){
+  if(confirm(`Delete "${places[i].name}"?`)){places.splice(i,1);renderArrivedList();}
+}
+
+// ── Add / Edit Place ──
+function openAddPlace(idx){
+  editPlaceIdx=idx!=null?idx:-1;
+  const isEdit=editPlaceIdx>=0;
+  document.getElementById('sh-place-title').textContent=isEdit?'Edit place':'Add a place';
+  document.getElementById('sh-place-delete-wrap').style.display=isEdit?'block':'none';
+  hasPinned=false;
+  if(isEdit){
+    const p=places[editPlaceIdx];
+    document.getElementById('place-name').value=p.name;
+    selEmoji_=p.icon;
+    pinX=p.pinX;pinY=p.pinY;hasPinned=true;
+    document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.toggle('sel',b.textContent===p.icon));
+    const pin=document.getElementById('map-pin-el');
+    pin.style.display='block';pin.style.left=pinX+'%';pin.style.top=pinY+'%';
+    document.getElementById('map-hint-lbl').textContent='';
+    document.getElementById('pin-label').textContent=`📍 Pinned · saved offline`;
+    notifySelected=new Set(p.notify);
+  } else {
+    document.getElementById('place-name').value='';
+    selEmoji_='🏢';
+    document.querySelectorAll('.emoji-btn').forEach((b,i)=>b.classList.toggle('sel',i===0));
+    document.getElementById('map-pin-el').style.display='none';
+    document.getElementById('map-hint-lbl').textContent='Tap to pin your location';
+    document.getElementById('pin-label').textContent='';
+    pinX=50;pinY=50;
+    notifySelected=new Set(members.map((_,i)=>i));
+  }
+  renderNotifyChips();
+  document.getElementById('sh-place').classList.add('open');
+  document.getElementById('bd-place').classList.add('on');
+}
+function closeAddPlace(){
+  document.getElementById('sh-place').classList.remove('open');
+  document.getElementById('bd-place').classList.remove('on');
+}
+function deletePlace(){
+  if(editPlaceIdx>=0&&confirm(`Delete "${places[editPlaceIdx].name}"?`)){
+    places.splice(editPlaceIdx,1);closeAddPlace();renderArrivedList();
+  }
+}
+function selEmoji(el,e){
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');selEmoji_=e;
+}
+function pinMap(ev){
+  const wrap=document.getElementById('map-wrap');
+  const rect=wrap.getBoundingClientRect();
+  pinX=Math.max(5,Math.min(95,Math.round(((ev.clientX-rect.left)/rect.width)*100)));
+  pinY=Math.max(5,Math.min(95,Math.round(((ev.clientY-rect.top)/rect.height)*100)));
+  const pin=document.getElementById('map-pin-el');
+  pin.style.display='block';pin.style.left=pinX+'%';pin.style.top=pinY+'%';
+  hasPinned=true;
+  document.getElementById('map-hint-lbl').textContent='';
+  document.getElementById('pin-label').textContent='📍 Pinned · saved locally on your device';
+}
+function renderNotifyChips(){
+  document.getElementById('notify-chips').innerHTML=members.map((m,i)=>{
+    const sel=notifySelected.has(i)?'sel':'';
+    const col=relCol[m.rel]||'#5b8de8';
+    return `<div class="nc ${sel}" onclick="toggleNotify(${i})"><div class="nc-av" style="background:${col}">${m.name[0]}</div><span class="nc-nm">${m.name}</span><span class="nc-ck">✓</span></div>`;
+  }).join('');
+}
+function toggleNotify(i){notifySelected.has(i)?notifySelected.delete(i):notifySelected.add(i);renderNotifyChips();}
+function toggleAllNotify(){notifySelected=notifySelected.size===members.length?new Set():new Set(members.map((_,i)=>i));renderNotifyChips();}
+function savePlace(){
+  const nm=document.getElementById('place-name').value.trim();
+  if(!nm){document.getElementById('place-name').focus();return;}
+  const obj={name:nm,icon:selEmoji_,pinX,pinY,notify:[...notifySelected],bg:placeBgs[places.length%placeBgs.length]};
+  if(editPlaceIdx>=0){places[editPlaceIdx]=obj;}else{places.push(obj);}
+  closeAddPlace();renderArrivedList();
+}
+
+// ── Circle ──
+function renderCircle(){
+  const layer=document.getElementById('mlayer');layer.innerHTML='';
+  const canvas=document.getElementById('canvas');
+  const cw=canvas.offsetWidth||375,ch=canvas.offsetHeight||310;
+  const cx=cw/2,cy=ch/2,n=members.length;
+  members.forEach((m,i)=>{
+    const r=n<=3?115:n<=5?130:148;
+    const angle=-Math.PI/2+(i/n)*(2*Math.PI);
+    const col=relCol[m.rel]||'#5b8de8',tbg=relBg[m.rel]||'#f3f3f3';
+    const el=document.createElement('div');
+    el.className='m-node';
+    el.style.cssText=`left:${cx+r*Math.cos(angle)}px;top:${cy+r*Math.sin(angle)}px`;
+    el.innerHTML=`<div class="m-av" style="background:${col}">${m.name[0]}</div><div class="m-nm">${m.name}</div><div class="m-tag" style="background:${tbg};color:${col}">${m.rel}</div>`;
+    el.onclick=()=>openMem(i);
+    layer.appendChild(el);
+  });
+
+  document.getElementById('circ-sub').textContent=`دائرتي · ${n} members`;
+}
+
+function tryAddMember(){
+  if(members.length>=FREE_LIMIT){
+    document.getElementById('sub-modal').classList.add('on');
+    document.getElementById('bd-circle').classList.add('on');
+  } else {
+    openAdd();
+  }
+}
+
+function openAdd(){
+  document.getElementById('sh-add').classList.add('open');
+  document.getElementById('bd-circle').classList.add('on');
+  document.getElementById('add-name').value='';
+  document.getElementById('add-mob').value='';
+  document.querySelectorAll('.rel-chip').forEach(c=>c.classList.remove('sel'));
+  selRel_='';
+}
+function selRel(el,r){document.querySelectorAll('.rel-chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');selRel_=r;}
+function addMember(){
+  const nm=document.getElementById('add-name').value.trim();if(!nm)return;
+  const r=selRel_||'Friend';
+  members.push({name:nm,rel:r,color:relCol[r]||'#5b8de8',status:'Just added'});
+  closeCircleSheets();renderCircle();renderHomeCircle();
+}
+function openMem(i){
+  actMem=i;const m=members[i];
+  const col=relCol[m.rel]||'#5b8de8',tbg=relBg[m.rel]||'#f3f3f3';
+  document.getElementById('mem-av').textContent=m.name[0];
+  document.getElementById('mem-av').style.background=col;
+  document.getElementById('mem-nm').textContent=m.name;
+  document.getElementById('mem-rel').textContent=m.rel;
+  document.getElementById('mem-rel').style.background=tbg;
+  document.getElementById('mem-rel').style.color=col;
+  document.getElementById('mem-stat').textContent=m.status;
+  document.getElementById('sh-mem').classList.add('open');
+  document.getElementById('bd-circle').classList.add('on');
+}
+function removeMem(){
+  if(actMem>=0)members.splice(actMem,1);
+  closeCircleSheets();renderCircle();renderHomeCircle();
+}
+function sendPing(){
+  const m=members[actMem];
+  document.getElementById('ping-msg').textContent=`${m?m.name:'They'} has been pinged. They'll get a notification asking if they're safe — and you'll see their reply here.`;
+  document.getElementById('sh-mem').classList.remove('open');
+  document.getElementById('ping-overlay').classList.add('on');
+}
+function closePing(){
+  document.getElementById('ping-overlay').classList.remove('on');
+  document.getElementById('bd-circle').classList.remove('on');
+}
+function closeSubModal(){
+  document.getElementById('sub-modal').classList.remove('on');
+  document.getElementById('bd-circle').classList.remove('on');
+}
+function closeCircleSheets(){
+  ['sh-add','sh-mem'].forEach(id=>document.getElementById(id).classList.remove('open'));
+  document.getElementById('bd-circle').classList.remove('on');
+}
+
+// ── Profile ──
+function renderProfile(){
+  const n=members.length;
+  document.getElementById('prof-members-val').textContent=`${n} / ${n>=FREE_LIMIT?FREE_LIMIT+' max (free)':'5 max'}`;
+}
+function changePhoto(){document.getElementById('photo-input').click();}
+function handlePhoto(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  const setAv=(el,src)=>{el.innerHTML=`<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;};
+  setAv(document.getElementById('prof-av'),url);
+  setAv(document.getElementById('h-av'),url);
+}
+function openSubFromProfile(){document.getElementById('sub-modal-prof').classList.add('on');}
+function closeSubModalProf(){document.getElementById('sub-modal-prof').classList.remove('on');}
+
+// ── Report Siren ──
+let repType = 'siren';
+let repGov = '';
+let repCooldown = false;
+
+function openReportSheet() {
+  // Reset to form state
+  document.getElementById('rep-form').style.display = 'flex';
+  document.getElementById('rep-success').style.display = 'none';
+  document.getElementById('rep-note').value = '';
+  // Reset type to siren
+  repType = 'siren';
+  document.querySelectorAll('.rep-type').forEach((el,i) => el.classList.toggle('sel', i===0));
+  // Reset gov
+  repGov = '';
+  document.querySelectorAll('.gov-chip-r').forEach(el => el.classList.remove('sel'));
+  document.getElementById('sh-report').classList.add('open');
+  document.getElementById('bd-report').classList.add('on');
+}
+
+function closeReportSheet() {
+  document.getElementById('sh-report').classList.remove('open');
+  document.getElementById('bd-report').classList.remove('on');
+}
+
+function selRepType(el, type) {
+  repType = type;
+  document.querySelectorAll('.rep-type').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function selRepGov(el, gov) {
+  repGov = gov;
+  document.querySelectorAll('.gov-chip-r').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+async function submitReport() {
+  if (!repGov) {
+    // Pulse the gov section to prompt selection
+    const govWrap = document.getElementById('rep-govs');
+    govWrap.style.outline = '2px solid var(--red)';
+    govWrap.style.borderRadius = '12px';
+    setTimeout(() => { govWrap.style.outline = 'none'; }, 1200);
+    return;
+  }
+
+  if (repCooldown) return;
+
+  // Simulate submit (real app writes to Firestore siren_reports)
+  const btn = document.getElementById('rep-submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span style="display:inline-block;animation:spin .7s linear infinite">⏳</span> Submitting…';
+
+  // Simulate network call
+  await new Promise(r => setTimeout(r, 900));
+
+  // Show success
+  document.getElementById('rep-form').style.display = 'none';
+  document.getElementById('rep-success').style.display = 'flex';
+
+  // Show realistic count message
+  const counts = {'Hawalli':4,'Farwaniya':2,'Al Asimah':1,'Ahmadi':1,'Jahra':0,'Mubarak':0};
+  const prev = counts[repGov] || 0;
+  const total = prev + 1;
+  const needed = 5;
+  const remaining = needed - total;
+  const countEl = document.getElementById('rep-count-msg');
+  if (remaining <= 0) {
+    countEl.textContent = `🚨 Threshold reached! Auto-alert sent to everyone in ${repGov}`;
+    countEl.style.background = 'var(--red-lt)';
+    countEl.style.color = 'var(--red)';
+  } else if (total >= 3) {
+    countEl.textContent = `You are report #${total} from ${repGov} · ${remaining} more needed to auto-alert`;
+    countEl.style.background = 'var(--amber-lt)';
+    countEl.style.color = '#7a4e00';
+  } else {
+    countEl.textContent = `You are report #${total} from ${repGov} today`;
+    countEl.style.background = 'var(--g-faint)';
+    countEl.style.color = 'var(--g3)';
+  }
+
+  // Set cooldown (5 min in real app — 10s in prototype)
+  repCooldown = true;
+  setTimeout(() => { repCooldown = false; }, 10000);
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>🚨</span> Submit report';
+}
+
+// spin keyframe for submit button
+const spinStyle = document.createElement('style');
+spinStyle.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+
+</script>
+</body>
+</html>
